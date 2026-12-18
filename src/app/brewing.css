@@ -1,0 +1,151 @@
+.grind-size {
+  color: #f6ebda;
+  background: radial-gradient(ellipse at 79% 8%, #38271c, #221711 58%, #1b130f);
+  border-block: 1px solid #b3855a3f;
+}
+
+.grind-size-inner,
+.brew-guide-inner {
+  padding-block: clamp(4.75rem, 10vw, 10rem);
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.grind-size-inner {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-areas: "copy visual" "notes visual";
+  row-gap: 0;
+}
+.grind-size-copy { grid-area: copy; align-self: end; }
+.grind-size-notes { grid-area: notes; align-self: start; }
+.grind-size-copy > .eyebrow { color: #efbd90; }
+.grind-size .display,
+.brew-guide .display { margin-block-start: 1.06rem; font-size: clamp(3.35rem, 6.1vw, 7.85rem); }
+.grind-size .last-line { color: #eac8a6; }
+.grind-size-intro { margin-block: 1.55rem 1.2rem; max-width: 33ch; color: #f0dfc9; line-height: 1.64; }
+.brew-selector { display: flex; width: 100%; border-block: 1px solid currentColor; border-color: var(--brew-rule, #c99b6e55); }
+.brew-selector button {
+  position: relative;
+  min-height: 47px;
+  flex: 1 1 0;
+  padding: .42rem .2rem;
+  color: inherit;
+  font-size: clamp(.76rem, 1.06vw, .94rem);
+  font-weight: 650;
+  line-height: 1.16;
+  transition: background-color .24s, color .24s;
+}
+.brew-selector button + button { border-inline-start: 1px solid var(--brew-rule, #c99b6e55); }
+.brew-selector button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  scale: 0 1;
+  background: currentColor;
+  transition: scale .34s cubic-bezier(.19,.7,.22,1);
+}
+.brew-selector button[aria-pressed="true"]::after { scale: 1 1; }
+.brew-selector button[aria-pressed="true"], .brew-selector button:hover { background: var(--brew-active, #d69b6920); }
+.grind-size-copy .brew-selector { max-width: 29rem; }
+.grind-size-detail { min-height: 9.15rem; padding-block-start: 1.22rem; max-width: 42ch; }
+.grind-size-detail > div, .brew-step-detail p { animation: brew-detail-in .35s cubic-bezier(.23,.73,.24,1) both; }
+.grind-size-detail h3 { font: 600 clamp(1.45rem, 2.3vw, 2rem)/1.05 var(--font-display), serif; color: #f7e7d1; }
+.grind-size-detail p { margin-block-start: .55rem; color: #ead4bc; font-size: .92rem; line-height: 1.58; }
+.brew-text-link { display: inline-flex; min-height: 42px; width: fit-content; align-items: center; gap: .32rem; font-size: .81rem; font-weight: 650; text-decoration: underline; text-underline-offset: .23em; }
+.brew-text-link svg { transition: translate .24s; }
+.brew-text-link:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+.grind-size-visual { grid-area: visual; margin: 0; border: 1px solid #c1946a53; background: #130f0c; }
+.extraction-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 700 / 425;
+  background: #1a140f url("/brewing/extraction-glass.webp") center / cover no-repeat;
+}
+.grind-size-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 52px;
+  padding-inline: clamp(.83rem, 2vw, 1.65rem);
+  border-top: 1px solid #c1946a48;
+  color: #edd2b2;
+  font-size: .76rem;
+}
+.extraction-replay, .brew-autoplay { display: inline-flex; align-items: center; min-height: 44px; gap: .48rem; color: inherit; font-size: .79rem; font-weight: 660; }
+.extraction-replay:is(:hover,:focus-visible), .brew-autoplay:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+
+.brew-guide {
+  --brew-rule: #7b533846;
+  --brew-active: #b8845320;
+  color: #291910;
+  background: #ecdfca;
+  border-block-end: 1px solid #8e5a3948;
+}
+.brew-guide-inner {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  grid-template-areas: "image title" "image methods" "image detail";
+  align-items: start;
+  grid-template-rows: min-content min-content 1fr;
+  row-gap: clamp(1.15rem, 2vw, 2.3rem);
+}
+.brew-guide-title { grid-area: title; align-self: end; }
+.brew-guide-title > .eyebrow { color: #7e462a; }
+.brew-guide .last-line { color: #85442a; }
+.brew-guide-photo {
+  grid-area: image;
+  align-self: stretch;
+  position: relative;
+  isolation: isolate;
+  min-height: 574px;
+  aspect-ratio: 1.02;
+  overflow: hidden;
+  background: #211812;
+}
+.brew-guide-plate { position: absolute; inset: 0; opacity: 0; clip-path: inset(0 12% 0 0); transition: opacity .45s, clip-path .65s cubic-bezier(.18,.72,.22,1); }
+.brew-guide-plate img { object-fit: cover; object-position: 50% 48%; scale: 1.065; transition: scale .93s cubic-bezier(.16,.66,.24,1); }
+.brew-guide-plate[data-active="true"] { opacity: 1; clip-path: inset(0); z-index: 1; }
+.brew-guide-plate[data-active="true"] img { scale: 1; }
+.brew-guide-methods { grid-area: methods; }
+.brew-guide-detail { grid-area: detail; }
+.brew-measurements {
+  display: grid;
+  grid-template-columns: .72fr 1.15fr 1fr;
+  width: 100%;
+  column-gap: .82rem;
+  margin-block: .1rem clamp(1rem, 2.5vw, 2rem);
+  animation: brew-detail-in .38s cubic-bezier(.23,.73,.24,1) both;
+}
+.brew-measurements dt { color: #754e36; font-size: .67rem; font-weight: 680; text-transform: uppercase; letter-spacing: .13em; }
+.brew-measurements dd { margin-block-start: .32rem; font: 600 clamp(1.42rem, 2.3vw, 2.4rem)/1 var(--font-display), Georgia, serif; }
+.brew-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; list-style: none; margin: 0; padding: 0; }
+.brew-steps button { display: flex; width: 100%; gap: .43rem; align-items: center; min-height: 45px; border-top: 2px solid var(--brew-rule); font-size: .83rem; font-weight: 600; text-align: left; }
+.brew-steps button > span { color: #8d5937; font-size: .65rem; letter-spacing: .07em; }
+.brew-steps button[aria-current="step"] { border-top-color: #9a5033; color: #85412c; }
+.brew-steps button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+.brew-step-detail { min-height: 4.8rem; max-width: 47ch; }
+.brew-step-detail p { margin-block: .36rem .72rem; color: #4f392b; line-height: 1.57; }
+.brew-guide-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brew-source { color: #64402c; font-size: .74rem; }
+
+@keyframes brew-detail-in {
+  from { opacity: 0; translate: 0 .52rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 850px) {
+  .grind-size-inner, .brew-guide-inner { padding-block: clamp(3.65rem, 9vw, 5.8rem); grid-template-columns: minmax(0, 1fr); }
+  .grind-size-inner { grid-template-areas: "copy" "visual" "notes"; gap: 1.4rem; }
+  .brew-guide-inner { grid-template-areas: "title" "methods" "image" "detail"; gap: 1.5rem; }
+  .grind-size .display, .brew-guide .display { font-size: clamp(3.15rem, 12.4vw, 6rem); }
+  .grind-size-detail { min-height: 0; padding-block-start: 0; margin-block-end: .65rem; }
+  .brew-guide-photo { min-height: 0; aspect-ratio: .95; }
+  .brew-guide-actions { gap: 0 .65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extraction-replay, .brew-autoplay { display: none; }
+}
