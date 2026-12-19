@@ -78,7 +78,9 @@ export default function ExperienceCanvas() {
 
   return (
     <div className="experience-layer" ref={wrapper} aria-hidden="true">
+      {/* The fixed canvas keeps its bounds when the journey strip scrolls. */}
       <Canvas
+        resize={{ scroll: false }}
         dpr={[1, 2]}
         shadows="percentage"
         camera={{ position: [0, .2, 8.2], fov: 42, near: .1, far: 44 }}
